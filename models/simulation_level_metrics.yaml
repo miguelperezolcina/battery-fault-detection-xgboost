@@ -1,0 +1,8 @@
+fault_detected_rate: 0.9962
+fault_location_accuracy: 0.8788
+fault_simulations: 264
+final_class_accuracy: 0.8768
+healthy_false_alarms: 3
+healthy_simulations: 20
+n_test_simulations: 284
+regime_accuracy: 1.0

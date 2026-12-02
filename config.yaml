@@ -1,0 +1,54 @@
+# Configuración del pipeline (XGBoost v5)
+# Todas las rutas son relativas a la raíz del repositorio.
+
+# Rutas de datos y artefactos
+paths:
+  dataset: "data/Dataset_con_I_soc-real.parquet"
+  output_dir: "models"
+  figures_dir: "reports/figures"
+  model_file: "xgboost_v5.json"
+  config_file: "training_summary.yaml"
+
+# Parámetros de preprocesamiento (NO se optimizan)
+preprocessing:
+  discharge_range: [1, 16]   # TEST_CASE 1-16: descarga (I > 0). Caso sano = 1
+  charge_range: [17, 32]     # TEST_CASE 17-32: carga (I < 0). Caso sano = 17
+  fault_detection:
+    time_threshold: 55
+    vt_jump_threshold: 0.05
+    temp_slope_threshold: 0.00015
+
+# ============================================================
+# NOTA: los valores de 'windowing' y 'model' son DEFAULTS.
+# Si se pasa --params models/optimized_params.yaml a train.py,
+# se sobrescriben con los hiperparámetros encontrados por Optuna.
+# ============================================================
+
+# Parámetros de ventaneo
+windowing:
+  window_size: 30           # Optuna explora 20-80 (step 10)
+  stride_train: 5
+  stride_inference: 1
+
+# Hiperparámetros XGBoost (defaults; Optuna los optimiza)
+model:
+  n_estimators: 300         # Optuna: 200-500
+  learning_rate: 0.0876     # Optuna: 0.01-0.2
+  max_depth: 7              # Optuna: 3-8
+  subsample: 0.877          # Optuna: 0.6-1.0
+  colsample_bytree: 0.783   # Optuna: 0.6-1.0
+  reg_alpha: 0.139          # Optuna: 0-10
+  reg_lambda: 1.329         # Optuna: 0-10
+  objective: "multi:softmax"
+  num_class: 32
+  tree_method: "hist"
+
+# Parámetros de entrenamiento (NO se optimizan)
+training:
+  test_size: 0.15           # Fracción de SIMULACIONES (no de ventanas) reservada para test
+  random_state: 42
+  n_folds: 3
+
+# Configuración de Optuna
+optimization:
+  n_trials: 30

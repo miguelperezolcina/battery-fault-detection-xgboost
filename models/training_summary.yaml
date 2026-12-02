@@ -1,0 +1,27 @@
+metrics_test:
+  accuracy: 0.9009185548071035
+  f1_macro: 0.8402566892086077
+  f1_weighted: 0.9014197029019357
+model:
+  colsample_bytree: 0.639208675020025
+  learning_rate: 0.08365446189889598
+  max_depth: 7
+  n_estimators: 300
+  num_class: 32
+  objective: multi:softmax
+  reg_alpha: 0.6884037091013723
+  reg_lambda: 3.1832574363330233
+  subsample: 0.6971511852417118
+  tree_method: hist
+split:
+  level: simulation (Attempt_ID), stratified by TEST_CASE
+  n_sim_test: 284
+  n_sim_train: 1605
+  n_windows_test: 32660
+  n_windows_train: 184575
+  random_state: 42
+  test_size: 0.15
+windowing:
+  stride_inference: 1
+  stride_train: 5
+  window_size: 30

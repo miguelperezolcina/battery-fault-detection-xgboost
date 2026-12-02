@@ -1,0 +1,18 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.ipynb_checkpoints/
+
+# Datos pesados (se distribuyen en la Release de GitHub)
+data/*.parquet
+
+# Salidas locales de inferencia
+results/
+
+# Sistema / editores
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
