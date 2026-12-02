@@ -1,5 +1,7 @@
 # Detección y localización de faltas en baterías con XGBoost
 
+![Python](https://img.shields.io/badge/Python-3.10%2B-3776AB?logo=python&logoColor=white) ![XGBoost](https://img.shields.io/badge/XGBoost-multiclass-1F6FB2) ![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)
+
 *[Read in English](README.md)*
 
 Este modelo detecta **si** se ha producido una falta eléctrica (cortocircuito parcial) en un pack de baterías de ion-litio de 9 celdas, **dónde** está y **en qué régimen** (carga o descarga). Le bastan las **temperaturas** de las celdas, la **corriente** del pack y el **estado de carga**, sin monitorizar la corriente de cada celda.

@@ -1,5 +1,7 @@
 # Battery fault detection & localisation with XGBoost
 
+![Python](https://img.shields.io/badge/Python-3.10%2B-3776AB?logo=python&logoColor=white) ![XGBoost](https://img.shields.io/badge/XGBoost-multiclass-1F6FB2) ![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)
+
 *[Leer en español](README.es.md)*
 
 Detects **whether** an electrical fault (partial short circuit) has occurred in a 9-cell lithium-ion battery pack, **where** it is, and **under which operating regime** (charge or discharge). It does this using only cell **temperatures**, the **pack current** and the **state of charge**, without monitoring individual cell currents.
