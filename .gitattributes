@@ -1,3 +1,4 @@
 *.slx binary
 *.mldatx binary
 *.parquet binary
+*.m linguist-language=MATLAB
