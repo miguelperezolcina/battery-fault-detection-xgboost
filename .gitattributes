@@ -1,0 +1,3 @@
+*.slx binary
+*.mldatx binary
+*.parquet binary

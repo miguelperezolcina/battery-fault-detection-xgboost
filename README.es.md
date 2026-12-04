@@ -32,7 +32,7 @@ La falta deja así una **huella térmica espacial** en el pack. El modelo aprend
 | **Sistema** | Pack 3S3P (3 celdas cilíndricas en serie por string × 3 strings en paralelo); modelo eléctrico Thevenin de 1er orden acoplado a un modelo térmico, en MATLAB/Simulink |
 | **Faltas** | Resistencias de cortocircuito en el string 1, el 2, el 3 y en bornes, en todas sus combinaciones: 2⁴ combinaciones × 2 regímenes = **32 clases** |
 | **Clases** | 1–16 = **descarga** (1 = sano); 17–32 = **carga** (17 = sano). Lista completa en [`inference.py`](inference.py) |
-| **Dataset** | **1.912 simulaciones** de 601 s (~60 por clase; 1,15 M filas), generadas con Simulink Test Manager. Corriente (3,5–21 A), resistencia de falta (1–10 Ω) e instante de falta (50–600 s) aleatorios |
+| **Dataset** | **1.912 simulaciones** de 601 s (~60 por clase; 1,15 M filas), generadas con Simulink Test Manager a partir del modelo de [`simulink/`](simulink/). Corriente (3,5–21 A), resistencia de falta (1–10 Ω) e instante de falta (50–600 s) aleatorios |
 | **Entradas** | 9 temperaturas de celda, su variación, corriente del pack, SOC y dSOC/dt |
 
 ## Enfoque
@@ -111,6 +111,7 @@ El ajuste de hiperparámetros ya estaba agrupado por simulación, así que no se
 │   └── utils.py             # Configuración, rutas, detección de dispositivo, E/S del modelo
 ├── models/                  # Modelo entrenado, hiperparámetros, métricas
 ├── reports/figures/         # Matriz de confusión, importancia de variables, ejemplos de inferencia
+├── simulink/                # Modelo de la batería en MATLAB/Simulink con el que se generó el dataset
 └── data/
     ├── examples/            # Ensayos pequeños para probar la inferencia
     └── (dataset .parquet)   # Se descarga de Releases (ver abajo)
@@ -160,6 +161,6 @@ Python · pandas · NumPy · XGBoost · scikit-learn · Optuna · Matplotlib / s
 ## Créditos
 
 - **Autor:** Miguel Pérez Olcina · [GitHub](https://github.com/miguelperezolcina)
-- **Tutor:** Daniel Serrano Jiménez (Departamento de Energía y Combustibles, UPM), autor también del modelo base de batería en Simulink, que en este trabajo se amplió con la inyección de faltas.
+- **Tutor:** Daniel Serrano Jiménez (Departamento de Energía y Combustibles, UPM), autor también del modelo base de batería en Simulink, que en este trabajo se amplió con la inyección de faltas (incluido en [`simulink/`](simulink/) con su permiso).
 
 Código publicado bajo [licencia MIT](LICENSE).

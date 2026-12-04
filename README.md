@@ -32,7 +32,7 @@ The fault therefore leaves a **spatial thermal fingerprint** across the pack. Th
 | **System** | 3S3P pack (3 cylindrical cells in series per string × 3 strings in parallel), Thevenin 1st-order electrical model coupled to a thermal model, built in MATLAB/Simulink |
 | **Faults** | Short-circuit resistances in string 1, string 2, string 3 and the pack terminals, in every combination: 2⁴ fault combinations × 2 regimes = **32 classes** |
 | **Classes** | 1–16 = **discharge** (1 = healthy); 17–32 = **charge** (17 = healthy). See the full list in [`inference.py`](inference.py) |
-| **Dataset** | **1,912 simulations** of 601 s each (~60 per class, 1.15 M rows), generated with Simulink Test Manager. Randomised current (3.5–21 A), fault resistance (1–10 Ω) and fault instant (50–600 s) |
+| **Dataset** | **1,912 simulations** of 601 s each (~60 per class, 1.15 M rows), generated with Simulink Test Manager from the model in [`simulink/`](simulink/). Randomised current (3.5–21 A), fault resistance (1–10 Ω) and fault instant (50–600 s) |
 | **Inputs** | 9 cell temperatures, their rate of change, pack current, SOC and dSOC/dt |
 
 ## Approach
@@ -111,6 +111,7 @@ Hyperparameter tuning was already grouped by simulation, so it was not affected.
 │   └── utils.py             # Config, paths, device detection, model I/O
 ├── models/                  # Trained model, tuned hyperparameters, metrics
 ├── reports/figures/         # Confusion matrix, feature importance, inference examples
+├── simulink/                # MATLAB/Simulink battery model used to generate the dataset
 └── data/
     ├── examples/            # Small runs to try inference
     └── (dataset .parquet)   # Download from Releases (see below)
@@ -160,6 +161,6 @@ Python · pandas · NumPy · XGBoost · scikit-learn · Optuna · Matplotlib / s
 ## Credits
 
 - **Author:** Miguel Pérez Olcina · [GitHub](https://github.com/miguelperezolcina)
-- **Supervisor:** Daniel Serrano Jiménez (Departamento de Energía y Combustibles, UPM), who also built the base Simulink battery model that was extended here with fault injection.
+- **Supervisor:** Daniel Serrano Jiménez (Departamento de Energía y Combustibles, UPM), who also built the base Simulink battery model that was extended here with fault injection (included in [`simulink/`](simulink/) with his permission).
 
 Code released under the [MIT License](LICENSE).
